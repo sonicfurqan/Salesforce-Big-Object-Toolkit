@@ -2,6 +2,18 @@
   <lightning-card icon-name="standard:dashboard">
     <span slot="title">Big Object Tooling Dashboard</span>
     <div slot="actions" class="slds-grid slds-grid_vertical-align-center">
+      <lightning-button
+        label="Archive object"
+        icon-name="utility:archive"
+        variant="brand"
+        onclick={handleCreateArchive}
+      ></lightning-button>
+      <lightning-button
+        label="Track fields"
+        icon-name="utility:event"
+        class="slds-m-left_x-small"
+        onclick={handleCreateFieldLog}
+      ></lightning-button>
       <template if:true={hasData}>
         <span class="slds-text-body_small slds-text-color_weak slds-m-right_x-small">Master Switch</span>
         <span class={masterSwitchClass}>{masterSwitchLabel}</span>
@@ -34,8 +46,46 @@
         <div class="slds-box slds-theme_error slds-m-bottom_small" role="alert">{error}</div>
       </template>
 
+      <template if:true={hasData}>
+        <template if:false={setupChecklistComplete}>
+          <section class="slds-box slds-m-bottom_medium bot-checklist" aria-labelledby="bot-getting-started-heading">
+            <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-m-bottom_small">
+              <div>
+                <p class="slds-text-title_caps slds-text-color_weak">Getting started</p>
+                <h2 id="bot-getting-started-heading" class="slds-text-heading_small">Complete your setup</h2>
+              </div>
+              <span class="slds-text-heading_small slds-text-color_weak">{setupChecklistProgress}%</span>
+            </div>
+            <lightning-progress-bar value={setupChecklistProgress} size="medium"></lightning-progress-bar>
+            <div class="slds-grid slds-wrap slds-gutters_small slds-m-top_small">
+              <template for:each={setupChecklistItems} for:item="item">
+                <article key={item.id} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 bot-checklist-item">
+                  <div class="slds-grid slds-grid_vertical-align-center">
+                    <span class="slds-badge slds-m-right_x-small">{item.statusLabel}</span>
+                    <div class="slds-grow">
+                      <p class="slds-text-title_bold">{item.label}</p>
+                      <p class="slds-text-body_small slds-text-color_weak">{item.detail}</p>
+                    </div>
+                    <lightning-button
+                      label={item.actionLabel}
+                      variant="base"
+                      data-action={item.id}
+                      onclick={handleSetupAction}
+                    ></lightning-button>
+                  </div>
+                </article>
+              </template>
+            </div>
+          </section>
+        </template>
+      </template>
+
       <template if:true={showRemoteSiteSetup}>
-        <section class="slds-box slds-theme_warning slds-m-bottom_small bot-setup" aria-live="polite">
+        <section
+          data-remote-site-section
+          class="slds-box slds-theme_warning slds-m-bottom_small bot-setup"
+          aria-live="polite"
+        >
           <h3 class="slds-text-heading_small slds-m-bottom_x-small">Remote Site Setting Required</h3>
           <p class="slds-m-bottom_small">
             Configure a Remote Site Setting for this org before using the dashboard or metadata-driven BIGOTOOL

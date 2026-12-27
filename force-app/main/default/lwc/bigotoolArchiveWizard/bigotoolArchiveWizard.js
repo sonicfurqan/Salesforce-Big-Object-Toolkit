@@ -128,7 +128,7 @@ export default class BigotoolArchiveWizard extends NavigationMixin(LightningElem
   async loadRestoreProfiles() {
     try {
       this.restoreProfileOptions = await getRestoreProfiles();
-    } catch (e) {
+    } catch {
       // Non-fatal; restore step can still create a new profile.
       this.restoreProfileOptions = [];
     }
@@ -592,7 +592,7 @@ export default class BigotoolArchiveWizard extends NavigationMixin(LightningElem
           variant: "success"
         })
       );
-      this.navigateToRecord();
+      // Stay on the success state so the user can review the outcome or create another configuration.
     } catch (e) {
       this.notifyError("Unable to save configuration", e);
     } finally {
@@ -675,8 +675,6 @@ export default class BigotoolArchiveWizard extends NavigationMixin(LightningElem
   }
 
   notifyError(title, error) {
-    this.dispatchEvent(
-      new ShowToastEvent({ title, message: this.extractMessage(error), variant: "error" })
-    );
+    this.dispatchEvent(new ShowToastEvent({ title, message: this.extractMessage(error), variant: "error" }));
   }
 }

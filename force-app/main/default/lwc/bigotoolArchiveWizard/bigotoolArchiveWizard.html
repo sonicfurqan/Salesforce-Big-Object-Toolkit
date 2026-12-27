@@ -340,6 +340,17 @@
             checked={deleteAfterArchive}
             onchange={handleDeleteAfter}
           ></lightning-input>
+          <template if:true={deleteAfterArchive}>
+            <div class="slds-notify slds-notify_alert slds-theme_error slds-m-top_small" role="alert">
+              <lightning-icon
+                icon-name="utility:warning"
+                variant="inverse"
+                size="x-small"
+                class="slds-m-right_x-small"
+              ></lightning-icon>
+              <h2>Source records will be deleted only after their archive write succeeds.</h2>
+            </div>
+          </template>
         </template>
 
         <!-- STEP 5: Restore Policy -->
@@ -414,13 +425,34 @@
             <dt class="slds-dl_horizontal__label">Restore</dt>
             <dd class="slds-dl_horizontal__detail">{restoreSummary}</dd>
           </dl>
-          <div class="slds-box slds-theme_shade slds-m-top_small">
-            <p class="slds-text-color_weak">
-              Saving captures this configuration. Apex, triggers, the Big Object, batch job, tab and list view are
-              produced by the generation engine (status starts as
-              <b>Pending</b>
-              ).
-            </p>
+          <div class="bot-review-grid slds-m-top_small">
+            <article class="slds-box">
+              <p class="slds-text-title_caps slds-text-color_weak">What happens</p>
+              <p class="slds-m-top_xx-small">
+                Records matching
+                <b>{criteriaSummary}</b>
+                will be stored in the generated archive Big Object.
+              </p>
+            </article>
+            <article class="slds-box">
+              <p class="slds-text-title_caps slds-text-color_weak">Data impact</p>
+              <p class="slds-m-top_xx-small">
+                <b>{deleteSummary}</b>
+                .
+                <b>{selectedArchiveFieldCount}</b>
+                field values will be archived and
+                <b>{selectedFieldCount}</b>
+                list columns will be created.
+              </p>
+            </article>
+            <article class="slds-box">
+              <p class="slds-text-title_caps slds-text-color_weak">Next step</p>
+              <p class="slds-m-top_xx-small">
+                Metadata generation creates the Big Object, tab, viewer, and permission set. Its status starts as
+                <b>Pending</b>
+                .
+              </p>
+            </article>
           </div>
         </template>
       </template>

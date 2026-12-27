@@ -124,6 +124,45 @@
       </template>
     </template>
 
+    <template if:true={showRestoreConfirm}>
+      <section
+        role="dialog"
+        tabindex="-1"
+        aria-modal="true"
+        aria-labelledby="restore-confirm-heading"
+        class="slds-modal slds-fade-in-open"
+      >
+        <div class="slds-modal__container">
+          <header class="slds-modal__header">
+            <h2 id="restore-confirm-heading" class="slds-text-heading_medium">Restore archived record?</h2>
+          </header>
+          <div class="slds-modal__content slds-p-around_medium">
+            <div class="slds-notify slds-notify_alert slds-theme_warning slds-m-bottom_small" role="alert">
+              <lightning-icon
+                icon-name="utility:warning"
+                variant="inverse"
+                size="x-small"
+                class="slds-m-right_x-small"
+              ></lightning-icon>
+              <h2>Restore writes a Salesforce record and may overwrite or skip an existing match.</h2>
+            </div>
+            <p>
+              Review the configured restore profile before continuing. The original archived row will remain available.
+            </p>
+          </div>
+          <footer class="slds-modal__footer">
+            <lightning-button
+              label="Cancel"
+              onclick={handleRestoreCancel}
+              class="slds-m-right_x-small"
+            ></lightning-button>
+            <lightning-button label="Confirm restore" variant="brand" onclick={handleRestoreConfirm}></lightning-button>
+          </footer>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
     <template if:true={showNavigatePrompt}>
       <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
         <div class="slds-modal__container">

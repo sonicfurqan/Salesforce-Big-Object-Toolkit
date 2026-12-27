@@ -1,4 +1,5 @@
 import { LightningElement, wire, track } from "lwc";
+import { NavigationMixin } from "lightning/navigation";
 import { refreshApex } from "@salesforce/apex";
 import { ShowToastEvent } from "lightning/platformShowToastEvent";
 import getDashboard from "@salesforce/apex/BIGOTOOL_DashboardController.getDashboard";
@@ -41,7 +42,7 @@ const DEFAULT_SETTINGS = {
   maxBatchConcurrency: null
 };
 
-export default class BigotoolDashboard extends LightningElement {
+export default class BigotoolDashboard extends NavigationMixin(LightningElement) {
   @track data;
   jobColumns = JOB_COLUMNS;
   loading = true;
@@ -86,6 +87,32 @@ export default class BigotoolDashboard extends LightningElement {
       return "slds-text-color_success";
     }
     return "";
+  }
+
+  handleCreateArchive() {
+    this.navigateToTab("Archive_Config__c");
+  }
+
+  handleCreateFieldLog() {
+    this.navigateToTab("Field_Log_Config__c");
+  }
+
+  handleOpenArchiveConfigs() {
+    this.navigateToTab("Archive_Config__c");
+  }
+
+  handleOpenFieldLogs() {
+    this.navigateToTab("Field_Log_Config__c");
+  }
+
+  navigateToTab(tabApiName) {
+    this[NavigationMixin.Navigate]({
+      type: "standard__objectPage",
+      attributes: {
+        objectApiName: tabApiName,
+        actionName: "list"
+      }
+    });
   }
 
   handleRefresh() {
@@ -138,8 +165,8 @@ export default class BigotoolDashboard extends LightningElement {
         debugMode: !!this.settings.debugMode,
         maxBatchConcurrency:
           this.settings.maxBatchConcurrency === null ||
-            this.settings.maxBatchConcurrency === undefined ||
-            this.settings.maxBatchConcurrency === ""
+          this.settings.maxBatchConcurrency === undefined ||
+          this.settings.maxBatchConcurrency === ""
             ? null
             : this.settings.maxBatchConcurrency
       });
@@ -192,6 +219,114 @@ export default class BigotoolDashboard extends LightningElement {
 
   get requiredRemoteSiteUrl() {
     return this.data ? this.data.requiredRemoteSiteUrl : null;
+  }
+
+  get setupRemoteSiteComplete() {
+    return !this.showRemoteSiteSetup;
+  }
+
+  get setupArchiveComplete() {
+    return this.config && this.config.archiveTotal > 0;
+  }
+
+  get setupFieldLogComplete() {
+    return this.config && this.config.logTotal > 0;
+  }
+
+  get setupMasterSwitchComplete() {
+    return !!(this.toggles && this.toggles.masterSwitch);
+  }
+
+  get setupChecklistProgress() {
+    const steps = [
+      this.setupRemoteSiteComplete,
+      this.setupMasterSwitchComplete,
+      this.setupArchiveComplete,
+      this.setupFieldLogComplete
+    ];
+    const complete = steps.filter(Boolean).length;
+    return Math.round((complete / steps.length) * 100);
+  }
+
+  get setupChecklistComplete() {
+    return this.setupChecklistProgress === 100;
+  }
+
+  get setupChecklistItems() {
+    return [
+      {
+        id: "remote-site",
+        label: "Configure the Metadata API Remote Site",
+        detail: this.setupRemoteSiteComplete
+          ? "Your current org domain is configured."
+          : "Required before archive metadata and triggers can be generated.",
+        complete: this.setupRemoteSiteComplete,
+        badgeClass: this.setupRemoteSiteComplete
+          ? "slds-badge slds-theme_success slds-m-right_x-small"
+          : "slds-badge slds-theme_warning slds-m-right_x-small",
+        statusLabel: this.setupRemoteSiteComplete ? "Done" : "Pending",
+        actionLabel: this.setupRemoteSiteComplete ? "View status" : "Show setup steps"
+      },
+      {
+        id: "master-switch",
+        label: "Enable the BIGOTOOL master switch",
+        detail: this.setupMasterSwitchComplete
+          ? "Package automation is enabled."
+          : "Enable automation before running archives or field history.",
+        complete: this.setupMasterSwitchComplete,
+        badgeClass: this.setupMasterSwitchComplete
+          ? "slds-badge slds-theme_success slds-m-right_x-small"
+          : "slds-badge slds-theme_warning slds-m-right_x-small",
+        statusLabel: this.setupMasterSwitchComplete ? "Done" : "Pending",
+        actionLabel: "Open settings"
+      },
+      {
+        id: "archive",
+        label: "Create an archive configuration",
+        detail: this.setupArchiveComplete
+          ? "At least one archive configuration exists."
+          : "Choose an object, criteria, fields, and schedule.",
+        complete: this.setupArchiveComplete,
+        badgeClass: this.setupArchiveComplete
+          ? "slds-badge slds-theme_success slds-m-right_x-small"
+          : "slds-badge slds-theme_warning slds-m-right_x-small",
+        statusLabel: this.setupArchiveComplete ? "Done" : "Pending",
+        actionLabel: "Create archive"
+      },
+      {
+        id: "field-history",
+        label: "Create a field-history configuration",
+        detail: this.setupFieldLogComplete
+          ? "At least one field-history configuration exists."
+          : "Choose fields to track and deploy the generated trigger.",
+        complete: this.setupFieldLogComplete,
+        badgeClass: this.setupFieldLogComplete
+          ? "slds-badge slds-theme_success slds-m-right_x-small"
+          : "slds-badge slds-theme_warning slds-m-right_x-small",
+        statusLabel: this.setupFieldLogComplete ? "Done" : "Pending",
+        actionLabel: "Track fields"
+      }
+    ];
+  }
+
+  handleSetupAction(event) {
+    const action = event.currentTarget.dataset.action;
+    if (action === "remote-site") {
+      this.scrollToRemoteSiteSetup();
+    } else if (action === "master-switch") {
+      this.handleOpenSettings();
+    } else if (action === "archive") {
+      this.handleCreateArchive();
+    } else {
+      this.handleCreateFieldLog();
+    }
+  }
+
+  scrollToRemoteSiteSetup() {
+    const section = this.template.querySelector("[data-remote-site-section]");
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   get hasRecentJobs() {

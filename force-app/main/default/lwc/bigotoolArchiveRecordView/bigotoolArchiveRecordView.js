@@ -17,6 +17,7 @@ export default class BigotoolArchiveRecordView extends NavigationMixin(Lightning
   @track canRestore = false;
   @track isRestoring = false;
   @track showNavigatePrompt = false;
+  @track showRestoreConfirm = false;
   restoredRecordId;
   restoredObjectLabel;
 
@@ -61,7 +62,20 @@ export default class BigotoolArchiveRecordView extends NavigationMixin(Lightning
     }
   }
 
-  async handleRestore() {
+  handleRestore() {
+    this.showRestoreConfirm = true;
+  }
+
+  handleRestoreCancel() {
+    this.showRestoreConfirm = false;
+  }
+
+  handleRestoreConfirm() {
+    this.showRestoreConfirm = false;
+    this.restoreRecord();
+  }
+
+  async restoreRecord() {
     this.isRestoring = true;
     try {
       const result = await restoreRecord({

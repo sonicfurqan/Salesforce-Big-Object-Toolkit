@@ -196,6 +196,15 @@
             checked={logOnUndelete}
             onchange={handleLogOnUndelete}
           ></lightning-input>
+          <div class="slds-notify slds-notify_alert slds-theme_info slds-m-bottom_small" role="note">
+            <lightning-icon
+              icon-name="utility:info"
+              variant="inverse"
+              size="x-small"
+              class="slds-m-right_x-small"
+            ></lightning-icon>
+            <h2>Platform Event is recommended for routine field-history capture.</h2>
+          </div>
           <lightning-combobox
             class="slds-m-top_small"
             label="Async Mode"
@@ -228,6 +237,27 @@
         <!-- STEP 5: Review -->
         <template if:true={isStep5}>
           <h2 class="slds-text-heading_small slds-m-bottom_small">Step 5 · Review &amp; Generate</h2>
+          <div class="bot-review-grid slds-m-bottom_small">
+            <article class="slds-box">
+              <p class="slds-text-title_caps slds-text-color_weak">Capture</p>
+              <p class="slds-m-top_xx-small">
+                <b>{eventSummary}</b>
+                events for
+                <b>{sourceObject}</b>
+                .
+              </p>
+            </article>
+            <article class="slds-box">
+              <p class="slds-text-title_caps slds-text-color_weak">Privacy</p>
+              <p class="slds-m-top_xx-small">Masked fields store a hash instead of the original value.</p>
+            </article>
+            <article class="slds-box">
+              <p class="slds-text-title_caps slds-text-color_weak">Next step</p>
+              <p class="slds-m-top_xx-small">
+                Generate and deploy the source-object trigger, then history starts capturing.
+              </p>
+            </article>
+          </div>
           <dl class="slds-dl_horizontal">
             <dt class="slds-dl_horizontal__label">Object</dt>
             <dd class="slds-dl_horizontal__detail">{sourceObject}</dd>

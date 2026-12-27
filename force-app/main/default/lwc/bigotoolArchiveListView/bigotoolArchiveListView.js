@@ -25,7 +25,6 @@ export default class BigotoolArchiveListView extends LightningElement {
 
   nextOffset = 0;
   resolvedConfigId;
-  bigObjectApiName;
 
   // Filters
   @track originalIdFilter = "";
@@ -70,7 +69,7 @@ export default class BigotoolArchiveListView extends LightningElement {
       this.columns = this.buildColumns(cfg.columns);
       try {
         this.canExportData = await canExport();
-      } catch (e) {
+      } catch {
         this.canExportData = false;
       }
       await this.loadRecords(true);
@@ -170,6 +169,19 @@ export default class BigotoolArchiveListView extends LightningElement {
     this.loadRecords(true);
   }
 
+  handleClearFilter(event) {
+    const filter = event.currentTarget.dataset.filter;
+    if (filter === "originalId") {
+      this.originalIdFilter = "";
+    } else if (filter === "from") {
+      this.fromDate = undefined;
+    } else if (filter === "to") {
+      this.toDate = undefined;
+    }
+    this.nextOffset = 0;
+    this.loadRecords(true);
+  }
+
   handleClearFilters() {
     this.originalIdFilter = "";
     this.fromDate = undefined;
@@ -246,9 +258,7 @@ export default class BigotoolArchiveListView extends LightningElement {
       .forEach((c) => header.push(c.label));
     const lines = [header.map((h) => this.escapeCsv(h)).join(",")];
 
-    const dataCols = this.columns.filter(
-      (c) => c.fieldName !== "originalId" && c.fieldName !== "archivedDate"
-    );
+    const dataCols = this.columns.filter((c) => c.fieldName !== "originalId" && c.fieldName !== "archivedDate");
     this.rows.forEach((r) => {
       const cells = [
         this.escapeCsv(r.originalId),
@@ -275,9 +285,6 @@ export default class BigotoolArchiveListView extends LightningElement {
   }
 
   downloadCsv(csv, fileName) {
-
-
-
     // Encode the CSV content into a Data URL scheme
     const dataUrl = "data:text/csv;charset=utf-8," + encodeURIComponent("\uFEFF" + csv);
 
@@ -289,8 +296,6 @@ export default class BigotoolArchiveListView extends LightningElement {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-
-
   }
 
   get hasRows() {
@@ -303,6 +308,24 @@ export default class BigotoolArchiveListView extends LightningElement {
 
   get rowCountLabel() {
     return `${this.rows.length} record${this.rows.length === 1 ? "" : "s"}`;
+  }
+
+  get activeFilterChips() {
+    const chips = [];
+    if (this.originalIdFilter) {
+      chips.push({ key: "originalId", label: `Record ID: ${this.originalIdFilter}` });
+    }
+    if (this.fromDate) {
+      chips.push({ key: "from", label: `From: ${this.fromDate}` });
+    }
+    if (this.toDate) {
+      chips.push({ key: "to", label: `To: ${this.toDate}` });
+    }
+    return chips;
+  }
+
+  get activeFilterCount() {
+    return this.activeFilterChips.length;
   }
 
   get showFiltersClass() {

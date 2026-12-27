@@ -343,7 +343,7 @@ export default class BigotoolFieldLogWizard extends NavigationMixin(LightningEle
           variant: "success"
         })
       );
-      this.navigateToRecord();
+      // Stay on the success state so the user can review the outcome or create another configuration.
     } catch (e) {
       this.notifyError("Unable to save configuration", e);
     } finally {
