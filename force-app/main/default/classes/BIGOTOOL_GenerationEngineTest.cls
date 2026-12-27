@@ -5,26 +5,10 @@ private class BIGOTOOL_GenerationEngineTest {
     // Archive batch now self-guards on Master Switch + Archiving Enabled, so seed
     // an org-default settings row that permits archiving to run under test.
     BIGOTOOL_Toggles.saveOrgSettings(true, true, true, false, null);
-    Profile p = [SELECT Id FROM Profile WHERE Name = 'Standard User' LIMIT 1];
-    User u = new User(
-      FirstName = 'Gen',
-      LastName = 'Engine',
-      Email = 'bigotool.genengine@example.com',
-      Username = 'bigotool.genengine.' + Crypto.getRandomInteger() + '@example.com.test',
-      Alias = 'gen',
-      TimeZoneSidKey = 'America/Los_Angeles',
-      LocaleSidKey = 'en_US',
-      EmailEncodingKey = 'UTF-8',
-      LanguageLocaleKey = 'en_US',
-      ProfileId = p.Id
-    );
-    insert u;
-    PermissionSet ps = [SELECT Id FROM PermissionSet WHERE Name = 'BIGOTOOL_Configurator' LIMIT 1];
-    insert new PermissionSetAssignment(AssigneeId = u.Id, PermissionSetId = ps.Id);
   }
 
   private static User configUser() {
-    return [SELECT Id FROM User WHERE Email = 'bigotool.genengine@example.com' LIMIT 1];
+    return [SELECT Id FROM User WHERE Id = :UserInfo.getUserId() LIMIT 1];
   }
 
   private static Archive_Config__c newConfig() {

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>Universal field change history Big Object shared across all configured source objects.</description>
+    <label>Field Change Log</label>
+    <pluralLabel>Field Change Logs</pluralLabel>
+    <fields>
+        <fullName>ChangedByUserId__c</fullName>
+        <externalId>false</externalId>
+        <label>Changed By User Id</label>
+        <length>18</length>
+        <required>false</required>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>ChangedDateTime__c</fullName>
+        <label>Changed Date Time</label>
+        <required>true</required>
+        <type>DateTime</type>
+    </fields>
+    <fields>
+        <fullName>ChangeType__c</fullName>
+        <externalId>false</externalId>
+        <label>Change Type</label>
+        <length>20</length>
+        <required>false</required>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>FieldApiName__c</fullName>
+        <externalId>false</externalId>
+        <label>Field API Name</label>
+        <length>80</length>
+        <required>false</required>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>FieldLabel__c</fullName>
+        <externalId>false</externalId>
+        <label>Field Label</label>
+        <length>80</length>
+        <required>false</required>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>NewValue__c</fullName>
+        <label>New Value</label>
+        <length>32768</length>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>ObjectApiName__c</fullName>
+        <externalId>false</externalId>
+        <label>Object API Name</label>
+        <length>40</length>
+        <required>true</required>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>OldValue__c</fullName>
+        <label>Old Value</label>
+        <length>32768</length>
+        <type>LongTextArea</type>
+        <visibleLines>3</visibleLines>
+    </fields>
+    <fields>
+        <fullName>RecordId__c</fullName>
+        <externalId>false</externalId>
+        <label>Record Id</label>
+        <length>18</length>
+        <required>true</required>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>Sequence__c</fullName>
+        <externalId>false</externalId>
+        <label>Sequence</label>
+        <precision>18</precision>
+        <required>true</required>
+        <scale>0</scale>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+    <fields>
+        <fullName>TransactionId__c</fullName>
+        <externalId>false</externalId>
+        <label>Transaction Id</label>
+        <length>36</length>
+        <required>false</required>
+        <type>Text</type>
+        <unique>false</unique>
+    </fields>
+    <indexes>
+        <fullName>FieldChangeLogIndex</fullName>
+        <fields>
+            <name>ObjectApiName__c</name>
+            <sortDirection>ASC</sortDirection>
+        </fields>
+        <fields>
+            <name>RecordId__c</name>
+            <sortDirection>ASC</sortDirection>
+        </fields>
+        <fields>
+            <name>ChangedDateTime__c</name>
+            <sortDirection>DESC</sortDirection>
+        </fields>
+        <fields>
+            <name>Sequence__c</name>
+            <sortDirection>ASC</sortDirection>
+        </fields>
+        <label>Field Change Log Index</label>
+    </indexes>
+</CustomObject>
