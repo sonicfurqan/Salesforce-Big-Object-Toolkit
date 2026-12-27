@@ -1,8 +1,29 @@
 # Big Object Tooling (BIGOTOOL)
 
-A Salesforce admin toolkit for **archiving records** and **logging field history** into **Big Objects** — all configured with point-and-click LWC wizards. It auto-generates the archive Big Object, its viewer page, tab and access permission set for you, so you don't hand-write any metadata.
+A Salesforce admin toolkit for **archiving records** and **logging field history** into **Big Objects**. It provides point-and-click Lightning Web Components (LWC), Apex automation, declarative configuration, scheduled archival, restore support, history viewing, CSV export, and runtime Metadata API generation.
 
 > Full design details are in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+
+## Project summary
+
+- **Platform:** Salesforce DX package, API `67.0`
+- **Primary technologies:** Apex, LWC, Aura overrides, Custom Objects, Big Objects, Platform Events, Batch/Scheduled Apex, and the Salesforce Metadata API
+- **Source location:** All package metadata is under `force-app/main/default`
+- **Configuration model:** Admins create `Archive_Config__c` and `Field_Log_Config__c` records through wizards instead of maintaining handwritten runtime metadata
+- **Data model:** Field history uses the shared `FieldChangeLog__b` Big Object; each archive configuration generates a dedicated `Archive_<Object>__b` Big Object
+- **User experience:** The `Big Object Tooling` Lightning app combines archive and field-log wizards, viewers, generation controls, scheduling, and org-wide monitoring
+- **Security:** Permission sets separate administrators, configurators, archive/history viewers, and data exporters
+
+### Runtime flows
+
+| Flow                  | Main components                                                                                                            |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Archive configuration | `bigotoolArchiveWizard`, `BIGOTOOL_ArchiveWizardController`, `Archive_Config__c`, `Archive_Field__c`, `Restore_Profile__c` |
+| Metadata generation   | `BIGOTOOL_GenerationController`, `BIGOTOOL_MetadataGenerator`, `MetadataService`                                           |
+| Scheduled archive     | `BIGOTOOL_ArchiveSchedulable`, `BIGOTOOL_ArchiveBatch`, `BIGOTOOL_ArchiveGuard`, `Archive_Job_Log__b`                      |
+| Field history         | Generated source trigger, `BIGOTOOL_ChangeCapture`, `FieldChange__e`, `BIGOTOOL_LogWriter`, `FieldChangeLog__b`            |
+| Viewing and restore   | `bigotoolArchiveListView`, `bigotoolArchiveRecordView`, `bigotoolHistoryTimeline`, their Apex controllers                  |
+| Monitoring            | `bigotoolDashboard`, `BIGOTOOL_DashboardController`, `BIGOTOOL_Settings__c`                                                |
 
 ## What it does
 
@@ -27,6 +48,20 @@ A Salesforce admin toolkit for **archiving records** and **logging field history
 - **Salesforce CLI** — [install guide](https://developer.salesforce.com/docs/atlas.en-us.sfdx_setup.meta/sfdx_setup/sfdx_setup_install_cli.htm)
 - A target org (sandbox, scratch, or developer org) with **My Domain** enabled
 - Node.js (only if you want to run the LWC unit tests / linting)
+
+## Install directly from GitHub
+
+Once this branch is pushed, use the GitHub Salesforce Deploy Tool:
+
+[![Deploy to Salesforce](https://githubsfdeploy.herokuapp.com/deploy.png)](https://githubsfdeploy.herokuapp.com/app/githubdeploy/sonicfurqan/Salesforce-Big-Object-Toolkit?branch=feature/github-unmanaged-package)
+
+The button deploys the repository branch as unmanaged Salesforce metadata. After deployment:
+
+1. Open the target org and assign `BIGOTOOL_Administrator` to the intended admin user.
+2. Open the **Big Object Tooling** app from the App Launcher.
+3. From **Dashboard**, confirm that `BIGOTOOL_Metadata_API` is configured for the target org's My Domain URL.
+
+The deploy manifest is at `manifest/package.xml`; the Salesforce DX source package is under `force-app/main/default`.
 
 ## Deploy to an org
 
@@ -81,9 +116,42 @@ Open the **Big Object Tooling** Lightning app from the App Launcher.
 
 Use the **Dashboard** to monitor jobs and flip org-wide switches — `Master_Switch__c` (kill switch), `Logging_Enabled__c`, `Archiving_Enabled__c` — stored in `BIGOTOOL_Settings__c`.
 
+## Local development
 
+```bash
+# Install JavaScript tooling
+npm install
 
-Apex tests deploy with the package; run them with `sf apex run test --target-org bigotool`.
+# Check LWC and Aura JavaScript
+npm run lint
+
+# Run LWC unit tests
+npm run test:unit
+
+# Check formatting
+npm run prettier:verify
+
+# Deploy the complete package
+sf project deploy start --source-dir force-app --target-org bigotool
+
+# Run Apex tests
+sf apex run test --target-org bigotool
+```
+
+## Repository layout
+
+| Path                                    | Purpose                                                                                 |
+| --------------------------------------- | --------------------------------------------------------------------------------------- |
+| `force-app/main/default/classes`        | Apex controllers, batch/scheduled jobs, metadata generation, history capture, and tests |
+| `force-app/main/default/lwc`            | Wizards, viewers, dashboard, scheduler, and reusable UI components                      |
+| `force-app/main/default/aura`           | Lightning action and wizard override components                                         |
+| `force-app/main/default/objects`        | Custom/Big Objects and platform event metadata                                          |
+| `force-app/main/default/permissionsets` | Administrator, configurator, viewer, and exporter access                                |
+| `force-app/main/default/applications`   | `Big Object Tooling` Lightning app                                                      |
+| `docs/ARCHITECTURE.md`                  | Detailed schemas, runtime flows, security, and scale notes                              |
+| `manifest/package.xml`                  | Salesforce DX source manifest for package deployment                                    |
+| `src/`                                  | Converted MDAPI layout with `package.xml` for GitHub Deploy Tool compatibility          |
+| `config/project-scratch-def.json`       | Scratch-org definition                                                                  |
 
 ## Notes & limits
 

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>Hierarchy</customSettingsType>
+    <description>Runtime toggles and per user/profile/org settings for the Big Object Tooling package.</description>
+    <enableFeeds>false</enableFeeds>
+    <label>BIGOTOOL Settings</label>
+    <visibility>Public</visibility>
+    <fields>
+        <fullName>Archiving_Enabled__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Org/profile/user toggle for archiving.</description>
+        <label>Archiving Enabled</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Debug_Mode__c</fullName>
+        <defaultValue>false</defaultValue>
+        <description>Verbose Archive_Job_Log__b writes.</description>
+        <label>Debug Mode</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Logging_Enabled__c</fullName>
+        <defaultValue>true</defaultValue>
+        <description>Org/profile/user toggle for field history logging.</description>
+        <label>Logging Enabled</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Master_Switch__c</fullName>
+        <defaultValue>true</defaultValue>
+        <description>Global kill-switch for all BIGOTOOL automation.</description>
+        <label>Master Switch</label>
+        <trackTrending>false</trackTrending>
+        <type>Checkbox</type>
+    </fields>
+    <fields>
+        <fullName>Max_Batch_Concurrency__c</fullName>
+        <description>Throttle for simultaneous archive batch jobs.</description>
+        <externalId>false</externalId>
+        <label>Max Batch Concurrency</label>
+        <precision>3</precision>
+        <required>false</required>
+        <scale>0</scale>
+        <trackTrending>false</trackTrending>
+        <type>Number</type>
+        <unique>false</unique>
+    </fields>
+</CustomObject>
