@@ -1,7 +1,9 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8" ?>
 <CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
-    <description>Unified app to configure, monitor, and browse archived data and field history captured in Big Objects.</description>
+    <description
+  >Unified app to configure, monitor, and browse archived data and field history captured in Big Objects.</description>
     <formFactors>Large</formFactors>
+    <formFactors>Small</formFactors>
     <label>Big Object Tooling</label>
     <navType>Standard</navType>
     <tabs>BIGOTOOL_Dashboard</tabs>

@@ -44,6 +44,23 @@
       <div class="slds-text-color_error slds-p-around_small slds-m-bottom_small">{error}</div>
     </template>
 
+    <template if:true={activeFilterCount}>
+      <div class="bigotool-active-filters slds-p-horizontal_small slds-p-vertical_x-small">
+        <span class="slds-text-title_caps slds-text-color_weak slds-m-right_x-small">Active filters</span>
+        <template for:each={activeFilterChips} for:item="chip">
+          <lightning-button
+            key={chip.key}
+            label={chip.label}
+            icon-name="utility:close"
+            data-filter={chip.key}
+            onclick={handleClearFilter}
+            class="slds-m-right_xx-small"
+          ></lightning-button>
+        </template>
+        <lightning-button label="Clear all" variant="base" onclick={handleClearFilters}></lightning-button>
+      </div>
+    </template>
+
     <!-- Split View Container -->
     <div class="bigotool-split-view">
       <!-- Data Table Section (Left - ~75%) -->

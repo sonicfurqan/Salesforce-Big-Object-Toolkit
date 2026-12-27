@@ -9,3 +9,19 @@
 .bot-setup {
   border-left: 4px solid var(--slds-g-color-warning-base-50, #dd7a01);
 }
+
+.bot-checklist {
+  border: 1px solid var(--slds-g-color-border-base-1, #e5e5e5);
+}
+
+.bot-checklist-item {
+  min-height: 4.5rem;
+  padding: 0.75rem;
+  border-top: 1px solid var(--slds-g-color-border-base-1, #e5e5e5);
+}
+
+@media (max-width: 48rem) {
+  .bot-checklist-item {
+    min-height: auto;
+  }
+}

@@ -15,17 +15,17 @@
         </targetConfig>
         <targetConfig targets="lightning__AppPage,lightning__HomePage">
             <property
-                name="configId"
-                type="String"
-                label="Archive Config Id"
-                description="Id of the Archive_Config__c record whose archived data should be displayed."
-            />
+        name="configId"
+        type="String"
+        label="Archive Config Id"
+        description="Id of the Archive_Config__c record whose archived data should be displayed."
+      />
             <property
-                name="bigObjectApiName"
-                type="String"
-                label="Big Object API Name"
-                description="API name of the generated archive Big Object (e.g. Archive_Account__b). The component resolves its Archive Config automatically."
-            />
+        name="bigObjectApiName"
+        type="String"
+        label="Big Object API Name"
+        description="API name of the generated archive Big Object (e.g. Archive_Account__b). The component resolves its Archive Config automatically."
+      />
         </targetConfig>
     </targetConfigs>
 </LightningComponentBundle>

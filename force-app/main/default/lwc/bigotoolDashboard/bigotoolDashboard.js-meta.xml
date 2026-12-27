@@ -3,7 +3,8 @@
     <apiVersion>67.0</apiVersion>
     <isExposed>true</isExposed>
     <masterLabel>Big Object Tooling Dashboard</masterLabel>
-    <description>Monitoring home for Big Object Tooling: archive/log configuration coverage, job run history, success/failure metrics, and global toggle state.</description>
+    <description
+  >Monitoring home for Big Object Tooling: archive/log configuration coverage, job run history, success/failure metrics, and global toggle state.</description>
     <targets>
         <target>lightning__AppPage</target>
         <target>lightning__HomePage</target>

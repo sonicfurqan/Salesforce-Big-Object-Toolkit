@@ -165,6 +165,15 @@
 }
 
 /* Modal Body */
+.bigotool-active-filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  background: #ffffff;
+  border-bottom: 1px solid #d8dce6;
+}
+
 .bigotool-modal-body {
   max-height: 60vh;
   overflow-y: auto;

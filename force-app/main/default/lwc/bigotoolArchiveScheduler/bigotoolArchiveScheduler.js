@@ -105,6 +105,18 @@ export default class BigotoolArchiveScheduler extends LightningElement {
     return this.isPaused ? "Resume Schedule" : "Start Schedule";
   }
 
+  get humanScheduleDescription() {
+    if (!this.status || !this.status.cronExpression) {
+      return "No recurring schedule is configured. Run the archive manually or start a schedule.";
+    }
+    const cron = this.status.cronExpression;
+    if (cron === "0 0 1 * * ?") return "Runs daily at 1:00 AM.";
+    if (cron === "0 0 0 * * ?") return "Runs daily at midnight.";
+    if (cron === "0 0 * * * ?") return "Runs at the start of every hour.";
+    if (cron === "0 0 0 ? * MON") return "Runs every Monday at midnight.";
+    return `Uses Salesforce cron expression ${cron}.`;
+  }
+
   get disableActions() {
     return this.isBusy || !this.isGenerated;
   }
@@ -117,8 +129,7 @@ export default class BigotoolArchiveScheduler extends LightningElement {
 
   handlePauseRequest() {
     this.confirmTitle = "Pause Schedule";
-    this.confirmMessage =
-      "Pausing stops all future scheduled archive runs until you resume. Continue?";
+    this.confirmMessage = "Pausing stops all future scheduled archive runs until you resume. Continue?";
     this.confirmAction = "pause";
     this.showConfirm = true;
   }

@@ -19,9 +19,16 @@
       </template>
 
       <template if:true={notGenerated}>
-        <div class="slds-box slds-theme_shade slds-text-align_center slds-m-bottom_small">
-          <lightning-icon icon-name="utility:info" size="x-small" class="slds-m-right_x-small"></lightning-icon>
-          Generate the archive metadata before scheduling or running the batch.
+        <div class="slds-notify slds-notify_alert slds-theme_warning slds-m-bottom_small" role="alert">
+          <lightning-icon
+            icon-name="utility:warning"
+            variant="inverse"
+            size="x-small"
+            class="slds-m-right_x-small"
+          ></lightning-icon>
+          <h2>
+            Metadata is not generated yet. Generate the archive Big Object before scheduling or running the batch.
+          </h2>
         </div>
       </template>
 
@@ -88,7 +95,14 @@
           </div>
         </div>
 
-        <!-- Cron detail -->
+        <!-- Schedule detail -->
+        <div class="slds-box slds-theme_shade slds-m-bottom_medium">
+          <p class="slds-text-title_bold">{humanScheduleDescription}</p>
+          <p class="slds-text-body_small slds-text-color_weak slds-m-top_xx-small">
+            Matching source records are processed in batches. Source records are deleted only when configured and after
+            a verified archive write.
+          </p>
+        </div>
         <template if:true={status.cronExpression}>
           <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_medium">
             Schedule (cron):

@@ -11,3 +11,15 @@
 .option-row:hover {
   background-color: #f3f2f2;
 }
+
+.bot-review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 48rem) {
+  .bot-review-grid {
+    grid-template-columns: 1fr;
+  }
+}
